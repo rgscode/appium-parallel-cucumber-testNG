@@ -1,0 +1,29 @@
+target: browserstack
+threadCount: 1
+
+browserstack:
+  userName: ${BROWSERSTACK_USERNAME:}
+  accessKey: ${BROWSERSTACK_ACCESS_KEY:}
+  hubUrl: https://hub.browserstack.com/wd/hub
+  apiUrl: https://api-cloud.browserstack.com
+  projectName: appium-parallel-tests
+  buildName: ${BROWSERSTACK_BUILD_NAME:ios-browserstack-build}
+  app: ${BROWSERSTACK_APP:}
+  uploadApp: ${BROWSERSTACK_UPLOAD_APP:false}
+  appPath: ${BROWSERSTACK_APP_PATH:}
+  customId: ${BROWSERSTACK_CUSTOM_ID:}
+  local: ${BROWSERSTACK_LOCAL:false}
+  localIdentifier: ${BROWSERSTACK_LOCAL_IDENTIFIER:}
+  debug: true
+  deviceLogs: true
+  appiumLogs: true
+  networkLogs: false
+  idleTimeout: 90
+
+devices:
+  - id: browserstack_iphone_15
+    name: iPhone 15
+    platform: ios
+    mode: remote
+    platformVersion: "17"
+    bundleId: ${IOS_BUNDLE_ID:}

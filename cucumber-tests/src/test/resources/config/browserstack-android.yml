@@ -1,0 +1,38 @@
+target: browserstack
+threadCount: 2
+
+browserstack:
+  userName: ${BROWSERSTACK_USERNAME:}
+  accessKey: ${BROWSERSTACK_ACCESS_KEY:}
+  hubUrl: https://hub.browserstack.com/wd/hub
+  apiUrl: https://api-cloud.browserstack.com
+  projectName: appium-parallel-tests
+  buildName: ${BROWSERSTACK_BUILD_NAME:android-browserstack-build}
+  app: ${BROWSERSTACK_APP:}
+  uploadApp: ${BROWSERSTACK_UPLOAD_APP:true}
+  appPath: src/test/resources/Android/Apk/8.1/Calculator_v8.1 (403424005)_apkpure.com.apk
+  customId: appium-parallel-calculator
+  local: ${BROWSERSTACK_LOCAL:false}
+  localIdentifier: ${BROWSERSTACK_LOCAL_IDENTIFIER:}
+  debug: true
+  deviceLogs: true
+  appiumLogs: true
+  networkLogs: false
+  idleTimeout: 90
+
+devices:
+  - id: browserstack_pixel_8
+    name: Google Pixel 8
+    platform: android
+    mode: remote
+    platformVersion: "14.0"
+    appPackage: com.google.android.calculator
+    appActivity: com.android.calculator2.Calculator
+
+  - id: browserstack_galaxy_s23
+    name: Samsung Galaxy S23
+    platform: android
+    mode: remote
+    platformVersion: "13.0"
+    appPackage: com.google.android.calculator
+    appActivity: com.android.calculator2.Calculator

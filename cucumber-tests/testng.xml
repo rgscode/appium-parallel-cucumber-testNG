@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Mobile Orchestrated Test Suite" parallel="methods" thread-count="5">
+    <parameter name="localAndroid.enabled" value="true"/>
+    <parameter name="localIos.enabled" value="false"/>
+    <parameter name="browserStackAndroid.enabled" value="false"/>
+    <parameter name="browserStackIos.enabled" value="false"/>
+
+    <listeners>
+        <listener class-name="mobile.runtime.testng.SuiteConfigListener"/>
+    </listeners>
+
+    <test name="Cucumber Mobile Tests">
+        <classes>
+            <class name="cucumber.tests.TestRunner"/>
+        </classes>
+    </test>
+
+</suite>

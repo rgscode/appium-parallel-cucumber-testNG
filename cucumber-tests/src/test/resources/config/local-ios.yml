@@ -1,0 +1,29 @@
+target: local
+threadCount: 1
+
+orchestration:
+  manageAppium: true
+  manageDevices: true
+  shutdownAfterRun: true
+  startupTimeoutSeconds: 180
+
+appium:
+  host: 127.0.0.1
+  port: auto
+  basePath: /
+  binary: appium
+
+ios:
+  createSimulatorIfMissing: false
+  runtime: ""
+  deviceType: com.apple.CoreSimulator.SimDeviceType.iPhone-15
+
+devices:
+  - id: iphone_15
+    name: iPhone 15
+    platform: ios
+    mode: simulator
+    platformVersion: "17.5"
+    app: ${IOS_APP:}
+    bundleId: ${IOS_BUNDLE_ID:}
+    wdaLocalPort: 8100
